@@ -297,13 +297,25 @@ test("download model: default is GLB, saved under <out>/<slug>/", async () => {
     const r = await run(["download", "model/axe-kit", "--out", dir, "--json"]);
     assert.equal(r.code, 0);
     const out = JSON.parse(r.stdout);
-    assert.deepEqual(Object.keys(out), ["saved", "skipped", "warnings", "errors", "license"]);
+    assert.deepEqual(Object.keys(out), ["saved", "skipped", "warnings", "errors", "license", "notice"]);
     assert.equal(out.license, "CC0-1.0");
+    assert.equal(out.notice.id, "generative-ai");
+    assert.match(out.notice.message, /generative AI/);
+    assert.match(out.notice.message_ja, /生成AI/);
     assert.deepEqual(await listAll(dir), ["axe-kit/axe-kit.glb"]);
     assert.equal(await readFile(join(dir, "axe-kit", "axe-kit.glb"), "utf8"), "GLBDATA");
     // Only the URL the API returned is requested (with ?dl=1), never a constructed one.
     const fileReq = requests.find((u) => u.pathname.startsWith("/files/"));
     assert.equal(fileReq.searchParams.get("dl"), "1");
+  });
+});
+
+test("download (text): prints the generative-AI notice after saving", async () => {
+  await withTmp(async (dir) => {
+    const r = await run(["download", "model/axe-kit", "--out", dir]);
+    assert.equal(r.code, 0);
+    assert.match(r.stdout, /Note: .*generative AI/);
+    assert.match(r.stdout, /注意: .*生成AI/);
   });
 });
 

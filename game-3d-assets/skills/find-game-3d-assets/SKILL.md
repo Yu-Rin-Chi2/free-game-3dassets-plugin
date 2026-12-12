@@ -8,6 +8,8 @@ allowed-tools: Bash(npx -y freegame3d@1:*)
 
 Search the Free Game 3D Assets library (3D models, PBR materials, decals, MatCaps, skyboxes) for assets matching the user's request and save them into their project. **All assets are CC0 1.0** (public domain — commercial use allowed, no attribution required, free to modify).
 
+**Some assets in this library were made with generative AI.** Every time you save assets for the user, you must tell them so, and that a game made with them must declare generative-AI use as each platform's (store's) terms require when it is sold or published — see step 5.
+
 Use the `freegame3d` CLI (npm, zero dependencies, Node.js 18.18+). Always run it via `npx -y freegame3d@1` and pass `--json` so the output is machine-readable:
 
 | Command | Purpose |
@@ -94,10 +96,19 @@ npx -y freegame3d@1 download model/anime-axe-kit material/bark-redwood-fibrous-t
 - Existing files are **not overwritten** (reported under `skipped`). Only add `--force` after the user confirms overwriting.
 - **zip files are not extracted.** Extract them yourself in place if the user wants the contents: `unzip -o <file> -d <dir>` (macOS/Linux), `tar -xf <file> -C <dir>` (Windows 10+ / macOS / Linux), or `Expand-Archive -Path <file> -DestinationPath <dir>` (PowerShell).
 - Report the saved paths from the `saved` array, and any `skipped` / `warnings` / `errors` entries. On exit code `3`, the API or network may be temporarily unavailable — retry shortly.
+- The JSON also has `license` and `notice` (the generative-AI notice). Relay `notice` in step 5.
 
-### 5. Mention the license
+### 5. Tell the user about the license and generative AI (required)
 
-All assets are **CC0 1.0**, so no attribution is required — but after saving, briefly tell the user "these assets are CC0 (commercial use OK, no attribution needed)." There is no credit obligation.
+After every download that saved (or found already present) any asset, tell the user both points below, in the user's language. Do not skip the second one, even when the user did not ask about licensing.
+
+1. **License**: the assets are **CC0** — commercial use OK, no attribution needed. There is no credit obligation.
+2. **Generative AI**: pass on the `notice` from the `download --json` output (`message_ja` for Japanese users, `message` otherwise). In substance: *some assets from this library were created with generative AI, so if the user sells or publishes a game made with them, they should declare the use of generative AI as each platform's (store's) terms require.* Do not judge for the user whether a particular asset was AI-made, or whether a particular store requires a declaration; tell them to check each platform's current terms.
+
+Example (Japanese user):
+
+> 保存したアセットは CC0 なので、商用利用でき、クレジット表記も不要です。
+> なお、このツールで取得できるアセットには、生成AIを使用して制作されたものが含まれます。これらのアセットを使ったゲームを販売・公開する際は、各プラットフォーム（ストア）の規約に従って、生成AIを利用している旨を申告してください。
 
 ## Building a 3D game or scene with these assets
 
@@ -108,7 +119,7 @@ When the user wants a game, level or scene (not just one asset), work in this or
 3. **Choose consistently**: pick the same style across assets (skybox `style:anime` vs `realistic`; MatCap for stylized looks). Prefer GLB for models. Confirm total size with the user before a large batch (use `get` → `formats`).
 4. **Download into one folder per project**, e.g. `assets/3d/<slug>/` (Unity: `Assets/ThirdParty/FreeGame3D/<slug>/`, Unreal/Godot: under the project's content folder). Extract zips if the engine needs the contents.
 5. **Wire them in**, following [references/engine-integration.md](references/engine-integration.md): import settings first (sRGB on/off, normal map type, mipmaps), then materials (tile by `1 / size_m`), models (scale-check with `meta.stats.size_m`), skybox + a real directional light, decals projected onto surfaces.
-6. **Record what was used**: keep a short list of the asset ids (e.g. in `assets/3d/ASSETS.md`: `id`, `name`, `page_url`) so the set can be re-fetched or swapped later. No attribution is required (CC0), but the list keeps the scene reproducible.
+6. **Record what was used**: keep a short list of the asset ids (e.g. in `assets/3d/ASSETS.md`: `id`, `name`, `page_url`) so the set can be re-fetched or swapped later. No attribution is required (CC0), but the list keeps the scene reproducible. Add a line to that list saying that some assets from this library were made with generative AI and that its use must be declared per each platform's terms when the game is sold or published, and tell the user so at the end (step 5).
 7. **Verify visually** if the engine can be run or screenshotted: textures not washed out or too dark (color-space mistakes), no seam line in the sky, tile size looks right, and **normal maps are not inverted** (joints and grooves must look recessed under a low raking light — if they look raised, flip green; see the known data issue above).
 
 ## Fallback (when Node.js / npx is unavailable)
@@ -125,3 +136,4 @@ curl -s -L -o anime-axe-kit.glb "<download_url of the glb file>"
 ```
 
 Only files with `downloadable: true` have a `download_url`; thumbnails and previews do not.
+The generative-AI notice from step 5 still applies when you save files this way: tell the user after saving.

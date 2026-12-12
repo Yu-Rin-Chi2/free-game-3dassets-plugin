@@ -3,6 +3,7 @@
 Search and download **CC0 3D game assets** — 3D models (GLB / FBX), PBR materials, decals, MatCaps and skyboxes — from [Free Game 3D Assets](https://3d.freegameui.net), straight from your terminal or AI agent.
 
 - **All assets are CC0 1.0** — commercial use OK, no attribution required
+- **Some assets are made with generative AI** — when you sell or publish a game that uses them, declare generative-AI use as each platform's (store's) terms require. `download` prints this notice (`notice` in `--json`)
 - **Zero dependencies**, Node.js 18.18+
 - **Agent-friendly** — `--json` output and stable exit codes
 - **Safe downloads** — streamed to disk, verified against the sha256 the API declares, never overwrites existing files
@@ -46,7 +47,7 @@ Assets are identified by `<kind>/<slug>` — the `id` in search results.
 | `skybox` | `image` (4096×2048 PNG) · `engine` (Unity pack, zip) · `both` · `all` |
 
 - zip files are **not** extracted — use `unzip`, `tar -xf` or `Expand-Archive`.
-- `--json`: machine-readable output
+- `--json`: machine-readable output. `download --json` returns `saved` / `skipped` / `warnings` / `errors` / `license` / `notice` (generative-AI notice, `message` and `message_ja`)
 - `--api <url>` or `FREEGAME3D_API`: override the API base (default `https://3d-api.freegameui.net`)
 
 **Search tip:** put only the subject noun in the query and the kind in `--kind`. The query is an AND match over names, categories and tags, so extra words easily return nothing. If English finds nothing, try the Japanese word.

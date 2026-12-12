@@ -28,6 +28,18 @@ export const MAX_TAGS = 8; // the API accepts at most 8 `tag` params
 export const LICENSE = "CC0-1.0";
 
 /**
+ * Notice for the developer, returned by `download` (JSON: `notice`). Some assets in the library were made with
+ * generative AI, and many stores/platforms require that use to be declared. AI agents relay it to the user.
+ */
+export const GENERATIVE_AI_NOTICE = {
+  id: "generative-ai",
+  message:
+    "Some assets from this library were created using generative AI. If you sell or publish a game made with these assets, declare the use of generative AI as required by each platform's (store's) terms.",
+  message_ja:
+    "このツールで取得できるアセットには、生成AIを使用して制作されたものが含まれます。これらのアセットを使ったゲームを販売・公開する際は、各プラットフォーム（ストア）の規約に従って、生成AIを利用している旨を申告してください。",
+} as const;
+
+/**
  * `--format` values per kind → the file roles they download.
  * `null` means "every downloadable file". The first key of each kind is its default.
  * Roles that are not present on a given asset are reported as warnings (e.g. a material without a normal map).
