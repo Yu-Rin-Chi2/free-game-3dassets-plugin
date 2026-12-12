@@ -11,6 +11,7 @@ import {
   EXIT_OK,
   EXIT_USAGE,
   FORMATS,
+  GENERATIVE_AI_NOTICE,
   LICENSE,
   MAX_LIMIT,
   MAX_TAGS,
@@ -55,7 +56,8 @@ Options:
   -v, --version
 
 Exit codes: 0 ok / 1 no results or not found / 2 usage error / 3 network, API or checksum error
-All assets are CC0 1.0 — commercial use OK, no attribution required.`;
+All assets are CC0 1.0 — commercial use OK, no attribution required.
+Note: ${GENERATIVE_AI_NOTICE.message}`;
 
 class UsageError extends Error {}
 
@@ -247,13 +249,17 @@ async function main(argv: string[]): Promise<number> {
       }
       const report = await download(api, refs, { out: values.out ?? ".", format: values.format, force: values.force });
       if (json) {
-        print({ ...report, license: LICENSE });
+        print({ ...report, license: LICENSE, notice: GENERATIVE_AI_NOTICE });
       } else {
         for (const s of report.saved) console.log(`saved    ${s.path}  (${mb(s.size)})`);
         for (const s of report.skipped) console.log(`skipped  ${s.path} — ${s.reason}`);
         for (const w of report.warnings) console.log(`warning  ${w.id}: ${w.message}`);
         for (const e of report.errors) console.error(`error    ${e.id}: ${e.message}`);
         if (report.saved.length > 0) console.log("License: CC0 1.0 — commercial use OK, no attribution required.");
+        if (report.saved.length > 0 || report.skipped.length > 0) {
+          console.log(`Note: ${GENERATIVE_AI_NOTICE.message}`);
+          console.log(`注意: ${GENERATIVE_AI_NOTICE.message_ja}`);
+        }
       }
       if (report.errors.some((e) => e.kind === "backend" || e.kind === "checksum")) return EXIT_BACKEND;
       if (report.errors.length > 0) return EXIT_NOT_FOUND;

@@ -3,6 +3,7 @@
 Just ask your AI for "a street lamp 3D model" or "a wood PBR texture" and it searches **[Free Game 3D Assets](https://3d.freegameui.net)** (3D models, PBR materials, decals, MatCaps and skyboxes), then saves the best match straight into your project. Works with Claude Code, Codex, Cursor, Gemini CLI and other agents.
 
 - **All assets are CC0 1.0** — commercial use allowed, no attribution required, free to modify
+- **Some assets are made with generative AI** — if you sell or publish a game that uses them, declare generative-AI use as each platform's (store's) terms require. The CLI and skill remind you after every download
 - **CLI** — [`freegame3d`](https://www.npmjs.com/package/freegame3d) on npm. Zero dependencies, runs via `npx` (Node.js 18.18+). Every downloaded file is verified against its sha256
 - **Skill** — built-in search strategy (kind → `--kind`, subject noun → query, format by engine) that drives the CLI, so you reliably land the asset you want
 
@@ -74,4 +75,5 @@ See [cli/README.md](cli/README.md) for all commands and options.
 ## License
 
 - **Assets**: CC0 1.0 Universal (public domain). Free to use, modify, and redistribute for any purpose, commercial or not.
+- **Generative AI**: some assets were created using generative AI. When you sell or publish a game made with them, follow each platform's (store's) terms and declare the use of generative AI.
 - **This skill / CLI**: [LICENSE](LICENSE) (CC0 1.0)
